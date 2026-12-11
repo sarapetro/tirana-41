@@ -53,13 +53,12 @@ Rather than relying solely on asking prices, the platform compares listings with
 
 ## 02 / Why TIRANA/41?
 
-I created the name **TIRANA/41** to give the platform an identity connected directly to the city.
+We created the name **TIRANA/41** to give the platform an identity connected directly to the city.
 
 - **TIRANA** — the city and community the platform is designed around.
 - **41** — a reference to Tirana's approximate latitude, **41° N**.
 - **/** — a digital detail that gives the identity a modern, technology-driven character.
-
-Together, the name sits somewhere between a **place, a coordinate, and a digital product**.
+  
 
 ## 03 / Platform features
 
