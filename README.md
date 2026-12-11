@@ -11,9 +11,29 @@
 ![scikit-learn](https://img.shields.io/badge/scikit--learn-5B2A86?style=for-the-badge&logo=scikitlearn&logoColor=white)
 ![Gemini](https://img.shields.io/badge/Gemini_AI-BB2879?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-[Overview](#01--overview) · [Features](#03--platform-features) · [My contributions](#04--my-contributions) · [Model results](#05--machine-learning-experiments) · [Setup](#08--getting-started)
+[Product showcase](#product-showcase) · [Overview](#01--overview) · [Features](#03--platform-features) · [My contributions](#04--my-contributions) · [Model results](#05--machine-learning-experiments) · [Setup](#08--getting-started)
 
 </div>
+
+---
+
+## Product showcase
+
+<div align="center">
+  <img src="docs/media/tirana41-hero.gif" alt="TIRANA/41 homepage animated walkthrough" width="100%">
+  <p><em>A first look at TIRANA/41.</em></p>
+</div>
+
+<table>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/property-listings.webp" alt="Property listings and filters" width="100%"><br><strong>Property Explorer</strong><br>Browse, filter and compare listings.</td>
+    <td width="50%" align="center"><img src="docs/media/interactive-map.webp" alt="Interactive Tirana property map" width="100%"><br><strong>Interactive City Map</strong><br>Explore prices and property density.</td>
+  </tr>
+  <tr>
+    <td width="50%" align="center"><img src="docs/media/market-analytics.webp" alt="Median prices by zone and property size versus price" width="100%"><br><strong>Market Analytics</strong><br>Visualize neighbourhood prices and market patterns.</td>
+    <td width="50%" align="center"><img src="docs/media/login.webp" alt="TIRANA/41 sign-in interface" width="100%"><br><strong>Personal Account</strong><br>Sign in to manage saved properties.</td>
+  </tr>
+</table>
 
 ---
 
