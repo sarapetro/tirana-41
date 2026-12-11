@@ -1,213 +1,226 @@
-# TIRANA/41
+<div align="center">
 
-A bilingual property-intelligence platform that estimates a fair price for apartments in
-Tirana, then flags **great / good / market-price** deals. It includes photographic listings,
-a three-mode city map, market analytics, saved properties, comparison, buyer documents,
-a mortgage calculator and a chat assistant.
+<img src="docs/media/brand.svg" alt="TIRANA/41 — Property Intelligence" width="100%">
 
-This is the reference build for a 3-week (plus a Week 0 warm-up) summer school on
-**building software with AI**. The goal isn't to memorize syntax — it's to design, build,
-and debug a real product using an AI coding assistant.
+<br>
 
-The interface is fully responsive and uses the `TIRANA/41` editorial design system.
+**Rooted in Tirana. Driven by data.**
 
-## What it does
+![Python](https://img.shields.io/badge/Python-5B2A86?style=for-the-badge&logo=python&logoColor=white)
+![Flask](https://img.shields.io/badge/Flask-BB2879?style=for-the-badge&logo=flask&logoColor=white)
+![scikit-learn](https://img.shields.io/badge/scikit--learn-5B2A86?style=for-the-badge&logo=scikitlearn&logoColor=white)
+![Gemini](https://img.shields.io/badge/Gemini_AI-BB2879?style=for-the-badge&logo=googlegemini&logoColor=white)
 
-- **Prices every listing** with a machine-learning model trained on ~4,500 real Tirana listings.
-- **Grades each one** great / good / market by comparing the predicted price to the asking price.
-- **Lets you browse & filter** listings, with a deal badge on every card.
-- **Shows the market** on an analytics page: charts + a color-coded map of every listing.
-- **Answers questions** through a chat assistant that calls the app's own functions
-  (e.g. "best deals under €150k", "price a 90m² 2-bed with an elevator").
+[Overview](#01--overview) · [Features](#03--platform-features) · [My contributions](#04--my-contributions) · [Model results](#05--machine-learning-experiments) · [Setup](#08--getting-started)
+
+</div>
 
 ---
 
-## Tech stack
+## 01 / Overview
 
-- **Data & ML:** Python, pandas, scikit-learn, joblib
-- **Web:** Flask, Jinja, custom responsive CSS
-- **Visualization:** Chart.js, Leaflet (+ markercluster)
-- **AI layer:** Google Gemini via the `google-genai` SDK (tool-calling)
-- **Tooling:** Git/GitHub, VS Code + WSL
+TIRANA/41 is a bilingual property intelligence platform that brings together machine learning, real estate data and interactive visualization to help users understand apartment prices in Tirana.
 
----
+Rather than relying solely on asking prices, the platform compares listings with model-generated price estimates, identifies potentially favourable deals and provides tools for exploring the city’s property market.
 
-## New to the terminal, Git, or VS Code?
+<div align="center">
 
-If you're not comfortable with WSL, the terminal, Git, or virtual environments yet,
-**start with [`SETUP.md`](SETUP.md)** — the Week 0 guide that walks through installing
-everything from scratch. Come back here once your environment is ready.
+| ML-ready records | Evaluated configurations | Selected model R² |
+| :---: | :---: | :---: |
+| **4,329** | **11** | **0.752** |
 
----
+</div>
 
-## Quick start
+## 02 / Why TIRANA/41?
 
-Run these from a terminal (WSL / Ubuntu) with Python 3.10+ installed.
+I created the name **TIRANA/41** to give the platform an identity connected directly to the city.
+
+- **TIRANA** — the city and community the platform is designed around.
+- **41** — a reference to Tirana's approximate latitude, **41° N**.
+- **/** — a digital detail that gives the identity a modern, technology-driven character.
+
+Together, the name sits somewhere between a **place, a coordinate, and a digital product**.
+
+## 03 / Platform features
+
+| Feature | Description |
+| --- | --- |
+| Price estimation | Machine learning estimates apartment prices using property and location features. |
+| Deal intelligence | Compares asking prices against predicted prices. |
+| Property explorer | Browse photographic listings, filter results and compare properties. |
+| Interactive map | Explore price patterns and property locations across Tirana. |
+| Market analytics | Visualize price distributions, median prices by zone and property characteristics. |
+| AI assistant | Ask questions in natural language using Gemini and application tools. |
+| Personal accounts | Register, sign in and save favourite properties. |
+| Buyer tools | Explore mortgage scenarios and buyer documents. |
+| Bilingual interface | Switch between Albanian and English. |
+
+## 04 / My contributions
+
+**Sara Petro — Machine Learning & Application Integration Developer**
+
+My main contribution focused on machine learning experimentation and connecting backend functionality with the frontend.
+
+- Explored different regression models and compared their performance using MAE, RMSE and R².
+- Investigated tuned estimators and ensemble approaches, selecting the strongest configuration from the recorded experiments.
+- Connected backend functionality with the user-facing application so that predictions and data-driven results could be presented through the interface.
+
+## 05 / Machine learning experiments
+
+The recorded notebook experiments compare eleven configurations using an 80/20 train-test split with random seed 42. Predictions are evaluated in euros.
+
+| Model | MAE ↓ | RMSE ↓ | R² ↑ |
+| --- | ---: | ---: | ---: |
+| **Blend 50/50** | **€34,682** | **€55,703** | **0.752** |
+| Extra Trees | €35,715 | €58,179 | 0.730 |
+| Extra Trees tuned | €35,783 | €58,302 | 0.729 |
+| HistGB tuned | €35,959 | €56,903 | 0.741 |
+| Random Forest | €36,483 | €59,280 | 0.719 |
+| XGBoost | €36,836 | €58,928 | 0.723 |
+| HistGradientBoosting | €36,916 | €59,053 | 0.721 |
+| LightGBM | €37,034 | €59,113 | 0.721 |
+| Gradient Boosting | €38,291 | €61,288 | 0.700 |
+| Linear Regression (log target) | €48,279 | €112,426 | -0.010 |
+| Mean-price baseline | €80,240 | €112,277 | -0.007 |
+
+### Selected ensemble
+
+The final model is a VotingRegressor combining ExtraTreesRegressor and HistGradientBoostingRegressor with equal weights. Its recorded MAE is approximately **56.8% lower than the mean-price baseline**.
+
+```mermaid
+flowchart TD
+    A[Property features] --> B[Extra Trees]
+    A --> C[HistGradientBoosting]
+    B -->|50%| D[VotingRegressor]
+    C -->|50%| D
+    D --> E[Estimated apartment price]
+    classDef plum fill:#2A1235,stroke:#8B5CF6,color:#FBCFE8
+    classDef pink fill:#5B2A86,stroke:#EC4899,color:#FBCFE8
+    class A,B,C plum
+    class D,E pink
+```
+
+The most influential recorded features include property size, zone, location score, bathrooms, floor and distance to the city centre.
+
+[Explore the model experiments →](notebooks/02_modeling.ipynb)
+
+### Deal scoring
+
+The percentage gap is calculated as:
+
+```text
+gap = (predicted price - asking price) / predicted price × 100
+```
+
+| Category | Rule |
+| --- | --- |
+| Great deal | Gap ≥ 15% |
+| Good deal | 5% ≤ gap < 15% |
+| Market-price category | Gap < 5%, including above-estimate listings |
+
+The market-price category is internally represented as `bad`. Invalid or missing prices produce an unknown classification.
+
+## 06 / System architecture
+
+```mermaid
+flowchart TD
+    A[Raw property data] --> B[Preprocessing]
+    B --> C[Regression ensemble]
+    C --> D[Saved model / joblib]
+    B --> E[Flask backend]
+    D --> E
+    E --> F[Web interface]
+    E --> G[Gemini assistant]
+    classDef plum fill:#2A1235,stroke:#8B5CF6,color:#FBCFE8
+    classDef pink fill:#5B2A86,stroke:#EC4899,color:#FBCFE8
+    class A,B,C,D plum
+    class E,F,G pink
+```
+
+## 07 / Technology stack
+
+| Layer | Technologies |
+| --- | --- |
+| Data & ML | Python, pandas, NumPy, scikit-learn, joblib |
+| Experimentation | Jupyter, Matplotlib, XGBoost, LightGBM |
+| Backend | Flask, SQLite |
+| Frontend | HTML, CSS, JavaScript, Jinja |
+| Visualization | Chart.js, Leaflet |
+| AI | Google Gemini, tool calling |
+
+## 08 / Getting started
+
+Python 3.10+ and Git are required. The following commands are intended for Linux, macOS or WSL.
 
 ```bash
-# 1. Get the code
-git clone https://github.com/evisp/tirana-deal-finder.git
-cd tirana-deal-finder
-
-# 2. Create and activate a virtual environment
+git clone https://github.com/sarapetro/tirana-41.git
+cd tirana-41
 python3 -m venv .venv
 source .venv/bin/activate
-
-# 3. Install the dependencies
 pip install -r requirements.txt
-
-# 4. Add your API key (for the chat assistant)
-cp .env.example .env
-#   then open .env and paste your free Gemini key into GEMINI_API_KEY=
-#   (get one at https://aistudio.google.com  ->  "Get API key")
-
-# 5. Clean the data and train the model (creates the files the app needs)
 python tests/smoke_test.py
-
-# 6. Start the web app
 python -m app.app
 ```
 
-Then open **http://localhost:5000** in your browser.
+Open **http://localhost:5000**.
 
-> The listings site and analytics page work without an API key. The **chat assistant**
-> needs a Gemini key in `.env`. Free-tier quota is per Google Cloud **project**, not per key —
-> so each student should use their own Google account/project.
+<details>
+<summary>Configure the AI assistant</summary>
 
----
+Copy `.env.example` to `.env` and configure `LLM_PROVIDER=gemini` and your own `GEMINI_API_KEY`. Never commit API credentials. The core listings and analytics work without the key.
 
-## Running each part
+</details>
 
-| I want to… | Command |
-|---|---|
-| Clean the raw data | `python -m backend.preprocessing` |
-| Train + save the model and run all checks | `python tests/smoke_test.py` |
-| Run the web app (site + analytics + chat) | `python -m app.app` |
-| Talk to the assistant in the terminal | `python -m backend.chat "best deals under 150000?"` |
-| Chat interactively in the terminal | `python -m backend.chat` |
-| Check the AI layer (no API calls used) | `python tests/smoke_test_ai.py` |
-| Open the teaching notebooks | `jupyter notebook` then open `notebooks/` |
+<details>
+<summary>Windows setup and model experiments</summary>
 
----
+In PowerShell, create the environment with `python -m venv .venv` and activate it with `.\.venv\Scripts\Activate.ps1`. Use the same dependency installation, smoke test and application commands above. XGBoost and LightGBM are additionally required to rerun the full modeling notebook.
 
-## How the course is structured
+</details>
 
-The build is split into six sessions, each saved as a **git tag** so you can jump to the
-exact state of the code at any point.
+## 09 / Repository structure
 
-| Tag | Session | What's built |
-|---|---|---|
-| `session-1` | Data → Clean dataset + EDA | `backend/preprocessing.py`, cleaning notebook |
-| `session-2` | Model + deal scorer | `backend/model.py`, modeling notebook, `model.joblib` |
-| `session-3` | Home page + deal badges | Flask app, listing cards, detail page |
-| `session-4` | Analytics + price map | `backend/stats.py`, charts, Leaflet map |
-| `session-5` | Functions → AI tools | `backend/tools.py`, `llm.py`, `chat.py` |
-| `session-6` | Chat assistant in the app | `/chat` route, chat widget |
-
-To view the code as it was at a given session:
-
-```bash
-git checkout session-3     # look at the Session 3 state
-git checkout main          # return to the latest version
-```
-
-> **Read docs from `main`, run code from tags.** The README and other docs live on `main`
-> and are always current; the tags are frozen snapshots of the code for each session.
-
----
-
-## Following the sessions
-
-We build this project across six sessions. Each session is saved as a **tag** —
-a frozen snapshot of the code at that point. Checking them out in order lets you
-**watch the project grow**: `session-1` is just data cleaning; by `session-4` there's
-a full web app with a map.
-
-Each week, start fresh from that week's session. The ritual is always the same
-**three steps**:
-
-```bash
-# 1. Switch to this week's session
-git checkout session-1      # then session-2, session-3, ... in the following weeks
-
-# 2. Rebuild the data + model (they aren't stored in git — you generate them)
-python tests/smoke_test.py
-
-# 3. Run whatever that session built
-python -m app.app           # (Sessions 3+; earlier sessions run their own scripts)
-```
-
-That's it: **checkout → smoke test → run.**
-
-### A few things that are normal (not errors!)
-
-- **"You are in 'detached HEAD' state"** — Git always says this when you check out a tag.
-  It just means you're viewing a snapshot. You can safely ignore it.
-- **Files appear and disappear between sessions** — that's the point. Earlier sessions
-  simply have fewer files, because less had been built yet.
-- **Your tweaks from last week are gone after switching** — expected. Each week we start
-  clean from the new session. Homework is for practice; you don't need to keep it.
-
-### Don't forget the smoke test
-
-The trained model and cleaned data are **not** stored in git — you regenerate them with
-`python tests/smoke_test.py`. If you skip this after a checkout, the site will run but every
-listing will say **"no estimate"** (because there's no model yet). Just run the smoke test
-and restart.
-
-### What runs at each session
-
-- **`session-1`** — data cleaning. Run: `python -m backend.preprocessing`
-- **`session-2`** — the model. Run: `python tests/smoke_test.py` (trains + checks)
-- **`session-3` onward** — the web app. Run: `python -m app.app`, then open
-  <http://localhost:5000>
-
----
-
-## Project structure
-
-```
-tirana-deal-finder/
-├── data/                     # raw dataset (+ generated clean dataset)
-├── models/                   # trained model (generated; not in git)
-├── notebooks/                # teaching notebooks (cleaning, modeling)
-├── backend/                  # logic — reused by the app AND the AI tools
-│   ├── preprocessing.py      #   the data-cleaning pipeline
-│   ├── model.py              #   train / predict / score_deal
-│   ├── stats.py              #   market statistics
-│   ├── tools.py              #   the six functions exposed to the AI
-│   ├── llm.py                #   Gemini wrapper (retry + fallback)
-│   └── chat.py               #   the tool-calling loop
-├── app/                      # the web layer (Flask)
-│   ├── app.py                #   routes
-│   ├── data.py               #   loads listings + model, adds deal grades
-│   ├── templates/            #   pages (home, detail, analytics)
-│   └── static/               #   css + js (charts, map, chat)
-├── tests/                    # smoke tests
+```text
+tirana-41/
+├── data/
+├── models/
+├── notebooks/
+├── backend/
+│   ├── preprocessing.py
+│   ├── model.py
+│   ├── stats.py
+│   ├── tools.py
+│   ├── llm.py
+│   └── chat.py
+├── app/
+│   ├── app.py
+│   ├── data.py
+│   ├── templates/
+│   └── static/
+├── tests/
 ├── requirements.txt
-├── .env.example              # copy to .env and add your key
+├── .env.example
 └── README.md
 ```
 
----
+## 10 / Limitations & future direction
 
-## Troubleshooting
+- Improve data quality and validate predictions on newer, independent property records.
+- Expand neighbourhood-level analysis.
+- Verify public deployment and persistence of user accounts.
 
-Hitting an error? Common issues (WSL networking, the Gemini SDK, `.env` not loading,
-rate limits) are collected in **[`TROUBLESHOOTING.md`](TROUBLESHOOTING.md)**.
+The reported metrics are recorded holdout results, not independent production validation. The dataset is a snapshot of public listings; estimated prices are not professional property valuations.
 
----
-
-## Known issues / roadmap
-
-- Some listings have an implausibly low price (a few hundred euros) because the price-per-m²
-  was entered as the total price. These are being cleaned up in a follow-up pass.
-- The model reaches R² ≈ 0.5 — good enough for a clear demo; accuracy improvements are a
-  natural next step (more features, location signal).
+Project background: this work builds on the [original reference project](https://github.com/evisp/tirana-deal-finder).
 
 ---
 
-## A note on the data
+<div align="center">
 
-Prices shown are **model estimates for a teaching project**, not real valuations or advice.
-The dataset is a snapshot of public Tirana listings used purely for education.
+**TIRANA/41** · 41° N · Albania
+
+*Rooted in Tirana. Driven by data.*
+
+[ Sara Petro — GitHub ](https://github.com/sarapetro)
+
+</div>
